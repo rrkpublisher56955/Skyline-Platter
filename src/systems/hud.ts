@@ -460,9 +460,16 @@ export class HudSystem {
       this.cb.onPedalHoldEnd();
     });
 
+    this.pauseBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      this.cb.onOpenPauseMenu();
+    });
     this.pauseBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.cb.onOpenPauseMenu();
+      if (e.detail === 0) {
+        this.cb.onOpenPauseMenu();
+      }
     });
     this.pauseResumeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
