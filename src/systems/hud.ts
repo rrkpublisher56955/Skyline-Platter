@@ -890,6 +890,10 @@ export class HudSystem {
     }
   }
 
+  public isDailyLeaderboardOpen(): boolean {
+    return !this.dailyLbModal.classList.contains('hidden');
+  }
+
   public setDailyLeaderboardVisible(visible: boolean): void {
     this.dailyLbModal.classList.toggle('hidden', !visible);
   }

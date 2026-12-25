@@ -1246,36 +1246,39 @@ class SkylinePlatterGame {
     });
     window.addEventListener('keydown', (e) => {
       if (this.adInProgress || this.systemPaused) return;
+      if (this.hud.isDailyLeaderboardOpen()) {
+        if (e.code === 'Escape') {
+          this.hud.setDailyLeaderboardVisible(false);
+        }
+        return;
+      }
       if (this.hud.isPlateDesignerOpen()) {
         if (e.code === 'Escape') {
-          e.preventDefault();
           this.hud.setPlateDesignerVisible(false);
         }
         return;
       }
       if (this.pauseMenuOpen) {
         if (e.code === 'Escape') {
-          e.preventDefault();
           this.closePauseMenu();
         }
         return;
       }
       if (this.vrSpectator.isActive()) {
         if (e.code === 'KeyV' || e.code === 'Escape') {
-          e.preventDefault();
+          if (e.code !== 'Escape') e.preventDefault();
           this.exitVrSpectator();
         }
         return;
       }
       if (this.photoMode) {
         if (e.code === 'KeyP' || e.code === 'KeyC' || e.code === 'Escape') {
-          e.preventDefault();
+          if (e.code !== 'Escape') e.preventDefault();
           this.exitPhotoMode();
         }
         return;
       }
       if (e.code === 'Escape' && this.screen === 'playing' && !this.sim.failed) {
-        e.preventDefault();
         this.openPauseMenu();
         return;
       }
