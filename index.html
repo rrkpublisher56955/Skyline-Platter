@@ -1390,6 +1390,13 @@
       cursor: wait;
     }
 
+    .go-ad-status {
+      font-size: 12px;
+      color: #ffd180;
+      text-align: center;
+      min-height: 16px;
+    }
+
     .gameover-score-pill {
       font-family: 'SpaceMono', monospace;
       font-size: 13px;
@@ -2512,22 +2519,50 @@
         height: 32px;
       }
       #hud-bar {
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
         gap: 6px;
       }
       .hud-plate {
-        padding: 6px 10px;
+        padding: 5px 9px;
       }
       .hud-left {
-        min-width: 112px;
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        max-width: 44vw;
+      }
+      .hud-phase {
+        font-size: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hud-right {
+        grid-column: 2;
+        grid-row: 1;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
+        min-width: 0;
+      }
+      .hud-center {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
       }
       .balance-gauge {
-        width: 135px;
-        height: 18px;
+        width: min(240px, 68vw);
+        height: 16px;
+      }
+      .status-pill-row {
+        flex-wrap: wrap;
+        max-width: 100%;
       }
       .icon-btn {
-        width: 44px;
-        height: 44px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        border-radius: 10px;
       }
       .variant-btn {
         padding: 6px 9px;
@@ -2958,6 +2993,7 @@
         <button id="revive-ad-btn" class="ad-reward-btn hidden" type="button">🎬 REVIVE RUN (+3 PLATES)</button>
         <button id="double-score-ad-btn" class="ad-reward-btn hidden" type="button">🎬 2X SCORE BONUS</button>
       </div>
+      <div id="go-ad-status" class="go-ad-status hidden" role="status" aria-live="polite"></div>
 
       <div class="gameover-actions">
         <button id="retry-btn" class="primary-cta" type="button">TRY AGAIN</button>

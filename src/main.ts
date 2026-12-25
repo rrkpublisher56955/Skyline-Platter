@@ -991,6 +991,7 @@ class SkylinePlatterGame {
       this.hud.showCallout(getUiStrings().reviveCallout, '#7effbe', 1800);
       this.syncSnapshot();
     } else {
+      this.hud.showGameOverAdStatus(getUiStrings().adUnavailable);
       this.hud.showCallout(getUiStrings().adUnavailable, '#ffb347', 1600);
     }
   }
@@ -1042,9 +1043,11 @@ class SkylinePlatterGame {
         this.syncCustomizationHud();
       }
       this.audio.playCelebrationFanfare();
+      this.hud.showGameOverAdStatus(getUiStrings().doubleScoreCallout);
       this.hud.showCallout(getUiStrings().doubleScoreCallout, '#ffe066', 1800);
       this.syncSnapshot();
     } else {
+      this.hud.showGameOverAdStatus(getUiStrings().adUnavailable);
       this.hud.showCallout(getUiStrings().adUnavailable, '#ffb347', 1600);
     }
   }

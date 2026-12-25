@@ -238,6 +238,7 @@ export class HudSystem {
   private readonly titleBtn = document.getElementById('title-btn')!;
   private readonly reviveAdBtn = document.getElementById('revive-ad-btn') as HTMLButtonElement;
   private readonly doubleScoreAdBtn = document.getElementById('double-score-ad-btn') as HTMLButtonElement;
+  private readonly goAdStatus = document.getElementById('go-ad-status')!;
   private readonly goScorePill = document.getElementById('go-score-pill')!;
   private readonly pauseMenuTitleEl = document.querySelector('.pause-menu-title') as HTMLElement | null;
   private readonly controlsCaption = document.querySelector('.controls-caption') as HTMLElement | null;
@@ -1622,6 +1623,16 @@ export class HudSystem {
     this.doubleScoreAdBtn.classList.add('hidden');
   }
 
+  public showGameOverAdStatus(message: string): void {
+    if (!message) {
+      this.goAdStatus.textContent = '';
+      this.goAdStatus.classList.add('hidden');
+      return;
+    }
+    this.goAdStatus.textContent = message;
+    this.goAdStatus.classList.remove('hidden');
+  }
+
   public showGameOver(params: {
     level: number;
     meters: number;
@@ -1657,6 +1668,7 @@ export class HudSystem {
     this.goBestLabel.textContent = `${t.bestLabel}: ${formatLocaleInt(params.bestScore)} pts • LV ${params.bestLevel} • ${params.bestMeters.toFixed(1)}m`;
 
     this.setAdButtonsBusy(false);
+    this.showGameOverAdStatus('');
     this.reviveAdBtn.classList.toggle('hidden', !params.canReviveWithAd);
     this.doubleScoreAdBtn.classList.toggle('hidden', !params.canDoubleScoreWithAd);
 
