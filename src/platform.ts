@@ -365,7 +365,7 @@ export class PlatformStorage {
   public async load(): Promise<SaveData> {
     try {
       if (ytPlayables.isInPlayablesEnv()) {
-        const raw = await ytPlayables.loadData(2500);
+        const raw = await ytPlayables.loadData(1200);
         if (raw) {
           this.data = hydrateSave(JSON.parse(raw));
           return this.data;

@@ -17,6 +17,7 @@ export class AudioSystem {
   private sfx: Partial<Record<SfxName, Howl>> = {};
   private readonly jazz = new SunsetJazzEngine();
   private unlocked = false;
+  private audioPreloaded = false;
   private muted = false;
   private userMuted = false;
   private systemAudioEnabled = true;
@@ -79,7 +80,7 @@ export class AudioSystem {
       src: ['assets/audio/rain_loop.wav'],
       loop: true,
       volume: 0.0,
-      preload: true,
+      preload: false,
     });
 
     const sfxConfig: Record<SfxName, { src: string; vol: number }> = {
@@ -98,12 +99,30 @@ export class AudioSystem {
       this.sfx[name] = new Howl({
         src: [cfg.src],
         volume: cfg.vol,
-        preload: true,
+        preload: false,
       });
     });
   }
 
+  /**
+   * Starts loading deferred audio assets after gameReady() or on first user gesture
+   * so initial bundle/boot stays well under 5 seconds.
+   */
+  public preloadAll(): void {
+    if (this.audioPreloaded) return;
+    this.audioPreloaded = true;
+    if (this.rain && this.rain.state() === 'unloaded') {
+      this.rain.load();
+    }
+    (Object.values(this.sfx) as Array<Howl | undefined>).forEach((h) => {
+      if (h && h.state() === 'unloaded') {
+        h.load();
+      }
+    });
+  }
+
   public unlockAndStartMusic(): void {
+    this.preloadAll();
     if (this.unlocked) {
       if (!this.pausedBySystem && this.systemAudioEnabled && this.ctx && this.ctx.state === 'suspended') {
         void this.ctx.resume();

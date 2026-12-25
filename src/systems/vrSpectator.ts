@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { VrSpectatorVantage } from '../types';
+import { ytPlayables } from '../ytPlayables';
 
 export interface VrSpectatorCallbacks {
   onXrSupportChange?: (supported: boolean) => void;
@@ -116,8 +117,34 @@ export class VrSpectatorSystem {
     void this.detectWebXrSupport();
   }
 
+  private isXrFeatureAllowed(): boolean {
+    if (ytPlayables.isInPlayablesEnv() || ytPlayables.isSdkPresent()) {
+      return false;
+    }
+    try {
+      const docWithPolicy = document as Document & {
+        permissionsPolicy?: { allowsFeature?: (f: string) => boolean };
+        featurePolicy?: { allowsFeature?: (f: string) => boolean };
+      };
+      if (docWithPolicy.permissionsPolicy?.allowsFeature) {
+        return docWithPolicy.permissionsPolicy.allowsFeature('xr-spatial-tracking');
+      }
+      if (docWithPolicy.featurePolicy?.allowsFeature) {
+        return docWithPolicy.featurePolicy.allowsFeature('xr-spatial-tracking');
+      }
+    } catch {
+      return false;
+    }
+    return true;
+  }
+
   private async detectWebXrSupport(): Promise<void> {
     try {
+      if (!this.isXrFeatureAllowed()) {
+        this.xrSupported = false;
+        this.cb.onXrSupportChange?.(false);
+        return;
+      }
       const xr = navigator.xr;
       if (xr && typeof xr.isSessionSupported === 'function') {
         this.xrSupported = await xr.isSessionSupported('immersive-vr');
@@ -325,7 +352,7 @@ export class VrSpectatorSystem {
   }
 
   public async requestWebXrSession(): Promise<boolean> {
-    if (!this.xrSupported || this.xrSession) return false;
+    if (!this.xrSupported || this.xrSession || !this.isXrFeatureAllowed()) return false;
     const xr = navigator.xr;
     if (!xr) return false;
     try {

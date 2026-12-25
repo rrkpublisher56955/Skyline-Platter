@@ -1218,17 +1218,19 @@ class SkylinePlatterGame {
       this.avatar.applyCustomPlate(this.customPlate);
     });
 
-    const langPromise = ytPlayables.getLanguage().then((tag) => {
+    // Do not block gameReady() on getLanguage(); apply localization as soon as it resolves
+    void ytPlayables.getLanguage().then((tag) => {
       setActiveLocale(tag);
       this.hud.applyLocalization();
     });
 
-    await Promise.all([storagePromise, assetsPromise, langPromise]).catch(() => {
+    await Promise.all([storagePromise, assetsPromise]).catch(() => {
       ytPlayables.logWarning();
     });
     this.bootFinished = true;
     if (this.firstFrameRendered) {
       ytPlayables.notifyGameReady();
+      this.audio.preloadAll();
     }
   }
 
@@ -2507,6 +2509,7 @@ class SkylinePlatterGame {
       ytPlayables.notifyFirstFrameReady();
       if (this.bootFinished) {
         ytPlayables.notifyGameReady();
+        this.audio.preloadAll();
       }
     }
   };
